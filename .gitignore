@@ -1,0 +1,21 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+*.tsbuildinfo
+
+# 运行时生成的数据库（可用 npm run db:init 重建）
+server/data/buddhist.db
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# 环境变量与凭据
+.env
+.env.local
+*.pem

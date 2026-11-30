@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>喜金刚本续深度研究报告</title>
+<style>
+:root{
+  --bg:#0d0b0a; --bg2:#15110e; --panel:#1c1611; --panel2:#241c15;
+  --gold:#c9a227; --gold2:#e6c34a; --red:#8c2b25; --red2:#b84438;
+  --txt:#e8dcc8; --txt2:#b8a98f; --txt3:#8a7c66; --line:#4a3a28;
+  --green:#5a8a6a; --blue:#6a86a8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; padding:0; background:var(--bg); color:var(--txt);
+  font-family:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;
+  font-size:16px; line-height:1.95;
+}
+.wrap{max-width:960px; margin:0 auto; padding:0 28px 100px}
+/* 封面 */
+.cover{
+  min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; position:relative; padding:60px 20px;
+  background:radial-gradient(ellipse at 50% 30%,#241a10 0%,#0d0b0a 65%);
+}
+.cover .mandala{width:190px;height:190px;margin-bottom:34px;opacity:.92}
+.cover .kicker{color:var(--gold);letter-spacing:.5em;font-size:13px;margin-bottom:26px;text-indent:.5em}
+.cover h1{font-size:46px;font-weight:600;letter-spacing:.12em;margin:0 0 12px;color:var(--gold2);line-height:1.4}
+.cover h2{font-size:19px;font-weight:400;color:var(--txt2);letter-spacing:.28em;margin:0 0 40px}
+.cover .rule{width:120px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 40px}
+.cover .meta{color:var(--txt3);font-size:14px;line-height:2.1;letter-spacing:.08em}
+.cover .scroll{position:absolute;bottom:38px;color:var(--txt3);font-size:12px;letter-spacing:.3em;animation:float 2.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(9px);opacity:1}}
+/* 目录 */
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:34px 42px;margin:60px 0}
+.toc h3{color:var(--gold);font-size:20px;margin:0 0 22px;letter-spacing:.2em;font-weight:500}
+.toc ol{list-style:none;counter-reset:toc;padding:0;margin:0}
+.toc li{counter-increment:toc;padding:7px 0;border-bottom:1px dashed #382c1e;color:var(--txt2);font-size:15px}
+.toc li:before{content:"0" counter(toc);color:var(--gold);margin-right:16px;font-family:Georgia,serif}
+.toc li:last-child{border:none}
+/* 章节 */
+section{margin:70px 0 0;scroll-margin-top:20px}
+section>h2{
+  font-size:27px;color:var(--gold2);font-weight:600;letter-spacing:.08em;
+  border-bottom:1px solid var(--line);padding-bottom:16px;margin:0 0 30px;
+  display:flex;align-items:baseline;gap:16px;
+}
+section>h2 .num{font-family:Georgia,serif;color:var(--red2);font-size:34px;font-weight:400}
+h3{font-size:19px;color:var(--gold);margin:38px 0 14px;font-weight:600;letter-spacing:.05em;padding-left:14px;border-left:3px solid var(--red)}
+h4{font-size:16px;color:var(--gold2);margin:26px 0 10px;font-weight:600}
+p{margin:12px 0;text-align:justify}
+.lead{font-size:17px;color:var(--txt);line-height:2.1}
+em.hl{color:var(--gold2);font-style:normal;font-weight:600}
+strong{color:var(--gold2);font-weight:600}
+/* 引文 */
+blockquote{
+  margin:24px 0;padding:18px 26px;background:var(--panel2);
+  border-left:3px solid var(--gold);border-radius:0 4px 4px 0;color:var(--txt2);
+}
+blockquote p{margin:6px 0}
+blockquote cite{display:block;text-align:right;color:var(--txt3);font-size:13px;font-style:normal;margin-top:10px}
+/* 表格 */
+.tw{overflow-x:auto;margin:26px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--panel)}
+th,td{border:1px solid var(--line);padding:11px 13px;text-align:left;vertical-align:top;line-height:1.7}
+th{background:var(--panel2);color:var(--gold2);font-weight:600;white-space:nowrap}
+td{color:var(--txt2)}
+tr:nth-child(even) td{background:#19140f}
+td strong{color:var(--txt)}
+/* 卡片 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin:26px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:4px;padding:18px 18px 16px}
+.card .cn{color:var(--gold2);font-size:17px;font-weight:600;margin-bottom:6px}
+.card .sub{color:var(--txt3);font-size:12px;letter-spacing:.05em;margin-bottom:10px}
+.card p{font-size:13.5px;color:var(--txt2);margin:6px 0;line-height:1.75}
+.snum{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;background:var(--red);color:#f5e8d0;border-radius:50%;font-family:Georgia,serif;font-size:15px;margin-right:8px}
+/* 时间轴 */
+.tl{position:relative;margin:28px 0 10px;padding-left:34px}
+.tl:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--gold),var(--red),var(--line))}
+.tl .t{position:relative;padding:0 0 22px 4px}
+.tl .t:before{content:"";position:absolute;left:-28px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.tl .t .yr{color:var(--gold2);font-weight:600;font-family:Georgia,serif;font-size:15px}
+.tl .t .tt{color:var(--txt2);font-size:14px;margin-top:2px}
+/* 流程节点 */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:24px 0}
+.node{background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:9px 14px;color:var(--txt2);font-size:13.5px}
+.node b{color:var(--gold2);font-weight:600}
+.arw{color:var(--red2);font-size:15px}
+/* 要点框 */
+.box{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:20px 26px;margin:24px 0}
+.box .bt{color:var(--gold);font-size:15px;font-weight:600;margin-bottom:10px;letter-spacing:.1em}
+.box p{font-size:14.5px;color:var(--txt2);margin:8px 0}
+.box.warn{border-left:3px solid var(--red2)}
+.box.note{border-left:3px solid var(--gold)}
+/* 名号拆解 */
+.etymo{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:26px 0;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.etymo>div{padding:22px;text-align:center;background:var(--panel)}
+.etymo>div+div{border-left:1px solid var(--line)}
+.etymo .big{font-size:34px;color:var(--gold2);font-family:Georgia,serif;margin-bottom:8px}
+.etymo .h{color:var(--gold);font-size:15px;font-weight:600;margin-bottom:6px}
+.etymo .d{color:var(--txt2);font-size:13px;line-height:1.7}
+/* 参考书目 */
+.refs{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:30px 40px;margin-top:60px}
+.refs h3{margin-top:0}
+.refs ul{padding-left:22px;color:var(--txt2);font-size:14px}
+.refs li{margin:9px 0;line-height:1.8}
+.refs .cat{color:var(--gold);font-weight:600;margin:18px 0 6px;list-style:none;margin-left:-22px}
+/* 页脚 */
+footer{margin-top:70px;padding-top:28px;border-top:1px solid var(--line);text-align:center;color:var(--txt3);font-size:13px;line-height:2}
+footer .g{color:var(--gold);letter-spacing:.3em}
+@media(max-width:680px){
+ .cover h1{font-size:32px}.cover h2{font-size:15px}
+ .wrap{padding:0 16px 70px}.toc{padding:24px 20px}
+ section>h2{font-size:22px}.etymo{grid-template-columns:1fr}
+ .etymo>div+div{border-left:none;border-top:1px solid var(--line)}
+}
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<div class="cover">
+  <svg class="mandala" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#c9a227" stroke-width="1.2">
+      <circle cx="100" cy="100" r="92" opacity=".5"/>
+      <circle cx="100" cy="100" r="80"/>
+      <circle cx="100" cy="100" r="58" stroke="#8c2b25"/>
+      <circle cx="100" cy="100" r="36"/>
+      <circle cx="100" cy="100" r="16" stroke="#e6c34a" stroke-width="2"/>
+    </g>
+    <g fill="#c9a227" opacity=".85">
+      <circle cx="100" cy="20" r="2.6"/><circle cx="100" cy="180" r="2.6"/>
+      <circle cx="20" cy="100" r="2.6"/><circle cx="180" cy="100" r="2.6"/>
+    </g>
+    <g stroke="#e6c34a" stroke-width="1" opacity=".7">
+      <path d="M100 8 L100 44 M100 156 L100 192 M8 100 L44 100 M156 100 L192 100"/>
+      <path d="M35 35 L61 61 M165 35 L139 61 M35 165 L61 139 M165 165 L139 139"/>
+    </g>
+    <!-- 八瓣莲花与嘎巴拉意象 -->
+    <g stroke="#e6c34a" stroke-width="1.1" fill="none" opacity=".8">
+      <path d="M100 64 Q112 80 100 96 Q88 80 100 64 Z"/>
+      <path d="M136 100 Q120 112 104 100 Q120 88 136 100 Z"/>
+      <path d="M100 136 Q88 120 100 104 Q112 120 100 136 Z"/>
+      <path d="M64 100 Q80 88 96 100 Q80 112 64 100 Z"/>
+      <path d="M125 75 Q116 92 103 92 Q116 84 125 75 Z"/>
+      <path d="M125 125 Q108 116 108 103 Q116 116 125 125 Z"/>
+      <path d="M75 125 Q84 108 97 108 Q84 116 75 125 Z"/>
+      <path d="M75 75 Q92 84 92 97 Q84 84 75 75 Z"/>
+    </g>
+    <g fill="#e6c34a"><circle cx="100" cy="100" r="6"/></g>
+    <g fill="#8c2b25"><circle cx="100" cy="100" r="2.5"/></g>
+  </svg>
+  <div class="kicker">佛 门 修 行 体 系 深 度 研 究 · 第 九 部</div>
+  <h1>喜金刚本续<br>深度研究报告</div>
+  <h2>母续之王 · 悲智双运 · 乐空无二 · 萨迦道果之根本所依</h2>
+  <div class="rule"></div>
+  <div class="meta">
+    名号密意 · 梵汉藏对勘 · 文本流传 · 本尊坛城<br>
+    气脉四喜 · 四灌顶 · 萨迦道果 · 汉地流传与学术批判<br><br>
+    深度研究报告 · 完整版
+  </div>
+  <div class="scroll">向 下 卷 轴 请 阅 读 ▾</div>
+</div>
+
+<div class="wrap">
+
+<!-- 目录 -->
+<div class="toc">
+  <h3>目 录</h3>
+  <ol>
+    <li>名义与定位：名号密意与母续之王</li>
+    <li>文本考辨：梵汉藏三本与对勘研究</li>
+    <li>传承源流：从印度大成就者到萨迦道果</li>
+    <li>本尊身相与坛城象征</li>
+    <li>教义核心：真如、俱生与乐空不二</li>
+    <li>修法体系：三脉四轮、拙火与四喜四灌顶</li>
+    <li>萨迦道果与汉地流传</li>
+    <li>现代学术对话与批判性反思</li>
+  </ol>
+</div>
+
+<!-- 内容提要 -->
+<section id="abstract">
+  <h2><span class="num">§</span> 内容提要</h2>
+  <p class="lead">《喜金刚本续》（Hevajra Tantra，全称《吉祥喜金刚本续王》，汉译《佛说大悲空智金刚大教王仪轨经》）是佛教密宗无上瑜伽部<em class="hl">母续（瑜伽母续）</em>最为重要的经典之一，在印度、西藏与汉地都影响深远。它既是最早成形的母续之一，又是萨迦派立派根本大法"道果"（lam 'bras）的直接所依，被誉为"母续之王"。本续以"现世成佛"的速疾道承诺著称，其教义核心是将大悲（方便）与般若（空性）以本尊双运的语法压缩为"喜金刚"一名，并以三脉四轮、拙火、四喜四灌顶的完整身心技术，将烦恼欲乐转化为证入空性的智慧大乐。</p>
+  <p>与前八份"体系性"报告不同，本报告是一部<em class="hl">经典专论</em>，故特别突出文本考据的维度：详述梵文写本的二部结构（前十一章、后十二章）、宋代法护汉译的五卷二十品、藏传"七十万颂—五十万颂—二品"的传说结构，以及李南先生的梵汉藏偈颂对勘；并梳理Snellgrove 1959年的校勘英译与《瑜伽宝鬘》注疏传统。报告亦专章讨论沈卫荣教授对"演揲儿法""秘密大喜乐禅定"的颠覆性考证——揭示长期被污名为"房中术"的元代宫廷迷案，实为萨迦派幻轮瑜伽与欲乐定的误解，从而还原《喜金刚本续》在汉地流传的真实历史。</p>
+  <div class="box note">
+    <div class="bt">阅读说明</div>
+    <p>本报告为宗教文献与学术研究的整理分析，涉及的双修、灌顶、明妃等内容仅为文献呈现与学术讨论，<strong>不构成任何修持指导</strong>。无上瑜伽密法历来强调"非器不传、无灌顶不得修、无师承不可盲修"，严禁仅凭文字自行修习。文中对文本真伪、双修争议等问题保持教内外、学术与信仰层面的区分。</p>
+  </div>
+</section>
+
+<!-- 第一章 -->
+<section id="ch1">
+  <h2><span class="num">01</span> 名义与定位：名号密意与母续之王</h2>
+
+  <h3>一、He 与 Vajra：一部浓缩的教法</h3>
+  <p>喜金刚的名号本身就是一部浓缩的教法。梵文 Hevajra 由两个音节构成，其义理在续部中有明确界定：<em class="hl">He</em> 是梵文中的呼语不变词（表示呼唤，相当于"喂""哦"），在此象征大悲（mahākāruṇā），亦即方便（upāya）；<em class="hl">Vajra</em>（金刚）象征般若智慧（prajñā），亦即空性（śūnyatā）。因此"喜金刚"一词本身即指示"悲智不二、空乐双运"的究竟实相。如《喜金刚本续》研究综述所言："'He'表慈悲，'Vajra'表智慧，故'喜金刚'一语指示究竟实相，即空性与大悲之融合。"</p>
+  <div class="etymo">
+    <div><div class="big">He</div><div class="h">呼语 · 大悲 · 方便</div><div class="d">象征 mahākāruṇā（大慈悲）与 upāya（善巧方便），是"悲"的一支，对应父亲、阳性与日轮。</div></div>
+    <div><div class="big">Vajra</div><div class="h">金刚 · 般若 · 空性</div><div class="d">象征 prajñā（般若智慧）与 śūnyatā（空性），是"智"的一支，对应母亲、阴性与月轮。</div></div>
+  </div>
+  <p>这一"悲智"结构直接反映在汉译经名中：宋代法护所译《佛说大悲空智金刚大教王仪轨经》，"大悲"即 He（方便、慈悲），"空智"即 Vajra（般若、空性），合之即"悲空双运之金刚"。中国社科院李南研究员指出："He 在梵文中是一个不变词，表示呼唤，在此象征慈悲（即方便），而金刚象征般若智慧（空）。因此这部经典既教说般若智慧，又教说大悲方便，其汉译题目也冠以《大悲空智金刚经》之名。"藏译名 kye rdo rje（杰巴多吉）中，kye 兼具"喜""呼唤"二义，rdo rje 即金刚；据《吉祥欢喜金刚本续》的传统解释，"吉祥"代表福慧圆满、"欢喜"代表证得无我利益众生之大悲、"金刚"代表般若空性之智慧。</p>
+  <p>元代宫廷又将 Hevajra 意译为"大喜乐金刚"。《元史·释老传》载："'歇白咱剌'，华言'大喜乐'也。""歇白咱剌"即梵文 Hevajra 的西藏化读音 he badzra 之音译。沈卫荣教授指出：按萨迦派诸上师的解释，He 乃 mahākaruṇā（大悲）之意，译言"大悲"抑或"大喜乐"，故译作"大喜乐金刚"有确凿根据。名号的这一多重译名（喜金刚／大悲空智金刚／大喜乐金刚／饮血金刚），本身就折射出它在不同文化语境中的接受史。</p>
+
+  <h3>二、母续之王：在无上瑜伽中的定位</h3>
+  <p>在藏传佛教的判教体系中，《喜金刚本续》属于无上瑜伽部（Anuttarayoga）中的<em class="hl">母续</em>（瑜伽母续，yoginī-tantra），与《胜乐金刚续》同为母续的代表，与父续的《密集金刚续》相对。其根本差异在于：父续以方便道为主、重幻身成就，母续以智慧为主、重光明与大乐智。《佛学大辞典》明确说本经"属四种怛特罗中的无上瑜伽部，为般若或瑜伽母本续之代表，在印度及西藏颇受尊崇"。它与不空所译《金刚顶经瑜伽十八会指归》的第九会"一切佛集会拏吉尼戒网瑜伽"相当。</p>
+  <p>《喜金刚本续》在母续中享有"王"的地位，原因有四：其一，<em class="hl">成形极早</em>——约在7世纪后半期至8世纪前半期，是最早成形的母续之一；其二，<em class="hl">体系完整</em>——《金刚鬘续》等注疏称其" amplifies 密集"并在仪轨、坛城、气脉、四喜等方面自成体系；其三，<em class="hl">速疾道承诺</em>——9世纪印度论师讫瑟吒遮利耶（Kṛṣṇācārya／Kāṇha）判教说，喜金刚法门超越菩萨六波罗蜜多"须经累世精进"之道，可使合格行者"现世中证觉成佛"；其四，<em class="hl">法脉所依</em>——它是萨迦派道果法的根本经典依据，并深刻影响了噶举、格鲁诸派的圆满次第修法。</p>
+  <div class="box note">
+    <div class="bt">"速疾道"的教理依据</div>
+    <p>《喜金刚本续》后分第八"律仪品"说："先赐与圆戒，次与十学法，后明一切有，经部亦如是。次修瑜伽行，然后示中道。诸咒既晓了，方修喜金刚。是资敬奉持，必定证成就。"这说明佛教由显入密的次第：先授近圆戒、菩萨戒十学法，再学一切有部与诸经部，然后修瑜伽行（唯识）与中道（中观），通达诸部密咒后，方进入最高的喜金刚修习——可见其"速疾"并非廉价的许诺，而是建立在严密的前行基础之上。</p>
+  </div>
+</section>
+
+<!-- 第二章 -->
+<section id="ch2">
+  <h2><span class="num">02</span> 文本考辨：梵汉藏三本与对勘研究</h2>
+
+  <h3>一、梵文写本：二部结构与发现史</h3>
+  <p>《喜金刚本续》的梵文写本于19世纪在尼泊尔被发现。1959年，英国佛教学者斯内尔格罗夫（D. L. Snellgrove）依据图奇（G. Tucci）所藏的19世纪尼泊尔本、剑桥大学图书馆所藏写本及孟加拉亚细亚协会所藏写本，与西藏译本对照，刊布了梵文校勘本与英译本（The Hevajra Tantra: A Critical Study，伦敦东方丛书第六种），并附大成就者甘赫（Kāṇha，又译黑行、Kṛṣṇācārya）所造注疏《瑜伽宝鬘》（Yogaratnamālā）一并出版。据李南介绍，梵文写本分为两部分：<em class="hl">第一部分含十一章，第二部分含十二章</em>。这一"二部"结构，正是印度、西藏注释家称本经为《二仪轨》（Dvikalpa）的由来。</p>
+
+  <h3>二、汉译本：法护与五卷二十品</h3>
+  <p>汉文系统中最完整的喜金刚续，是宋代法护（Dharmapāla，980—1058）所译《佛说大悲空智金刚大教王仪轨经》，凡五卷二十品，收于《大正藏》第十八册，又称《大悲空智金刚经》《喜金刚本续王》《喜金刚本续》。据李南考订：北宋太平兴国七年（982）设立译经院，法护于真宗景德元年（1004）来华，后任译经要职。汉译本"其内容与梵文校勘本大体一致，应该属于同一来源"。本经内容系世尊为金刚藏菩萨（Vajragarbha）所说，以"如是我闻，一时薄伽梵住……"的句式起始，与通常的佛说经无异；佛陀以金刚萨埵的身份出现，处于与其金刚明妃交合的状态之中，进而解释"金刚"意味着无分别。</p>
+  <p>汉译本的二十品结构，据《佛学大辞典》：第一《金刚序品》记载世尊住金刚明妃阴门形法生中之宫殿，出生妙三摩地，由此对金刚藏菩萨明示金刚萨埵、大萨埵、三昧耶萨埵，且谓此悉从大悲智金刚大菩提心所开示；其次述说空智金刚之三十二血脉相，谓此三十二相总摄于罗罗拏（lalanā，左脉）、辣娑拏（rasanā，右脉）、阿嚩底（avadhūtī，中脉）三相；以下诸品即就此三十二相一一详述。</p>
+
+  <h3>三、藏传传说：从七十万颂到"二品"</h3>
+  <p>根据藏传佛教的资料，喜金刚经续分《本续》《注释续》《后续》三部分，并有广、中、略三种规模。李南描述了这一"结集"传说：《喜金刚根本广续》号称有七十万颂，据称从七十万颂中摄集五十万颂，又从五十万颂三十二品中整理出《喜金刚本续王》第一、二品；第二品为注释续，而第一品即成为影印北京版《西藏大藏经》中的《佛说大悲空智金刚大教王仪轨经》，全经为一品十节。</p>
+  <div class="tw">
+    <table>
+      <tr><th>文本系统</th><th>名称 / 结构</th><th>关键特征</th></tr>
+      <tr><td><strong>梵文写本</strong></td><td>二部：前十一章 + 后十二章</td><td>19世纪尼泊尔发现；Snellgrove 1959校勘英译；别称《二仪轨》（Dvikalpa）</td></tr>
+      <tr><td><strong>汉译本</strong></td><td>《大悲空智金刚大教王仪轨经》五卷二十品</td><td>宋·法护译，1004年来华后译出；收《大正藏》第18册；内容与梵校勘本大体同源</td></tr>
+      <tr><td><strong>藏传传说</strong></td><td>广本七十万颂→中本五十万颂→略本《二品》</td><td>第一品为本续（一品十节），第二品为注释续；今《甘珠尔》所收即第一品</td></tr>
+      <tr><td><strong>西夏汉译残卷</strong></td><td>《喜乐金刚空行母网禁略集大密本续五卷下》</td><td>沈卫荣考订为西夏时代据"西番本"所译异译本，不见于今存《藏文大藏经》</td></tr>
+    </table>
+  </div>
+
+  <h3>四、梵汉藏对勘与注释传统</h3>
+  <p>李南《略论〈喜金刚本续〉》对第五品中梵、汉、藏不同版本的若干偈颂进行了比对，提出初步看法，为汉地学界对这部母续根本经典的研究开了先河。本经成立年代的推定，学界主要依据三条线索：其一，注释《瑜伽宝鬘》作者甘赫（Kāṇha）的生卒年代；其二，经中所用阿巴班夏语（Apabhraṃśa）的流行年代；其三，作为思想基础的《真实摄怛特罗》（密集金刚续）的成立年代——由此推定为八世纪末期（一说八世纪前半或七世纪后半以降）。</p>
+  <p>本经在印度催生了庞大的注释与仪轨文献。最重要的注疏有两类：一为<em class="hl">解释续</em>（vyākhyātantra），如《三菩提续》（Saṃpuṭa Tantra）；一为<em class="hl">逐字注</em>（pañjikā），如甘赫《瑜伽宝鬘》（Yogaratnamālā）、宝藏寂（Ratnākaraśānti）《真珠鬘》（Muktāvalī）、莲花金刚（Saroruhavajra）《莲花池》（Padminī）、金刚藏《喜金刚摄义疏》（Hevajrapinḍārthaṭīkā，以时轮体系释喜金刚）。此外还有多部成就法收于《成就法鬘》（Sādhanamālā）。藏传三大注疏尤著名：金刚藏《呼金刚摄义广注》、那洛巴《金刚句真髓集细疏》、宝藏吉《吉祥喜金刚细疏真珠鬘》。</p>
+  <p>2010年代以来，84000 翻译团队依据德格版《甘珠尔》并参照《校勘版》（dpe bsdur ma），完成了本经的全新英译，使这一"隐语文学"（sandhyābhāṣā，双重语）写就的经典得以更准确地呈现于现代读者面前。</p>
+</section>
+
+<!-- 第三章 -->
+<section id="ch3">
+  <h2><span class="num">03</span> 传承源流：从印度大成就者到萨迦道果</h2>
+
+  <h3>一、印度源流：八十四成就者与毗瓦巴叙事</h3>
+  <p>喜金刚法门在印度的传承极为繁复。据蒋贡康楚《知识总汇》记载，喜金刚在印度曾出现七大主要传承（以萨惹哈 Saroruha、黑行金刚 Kṛṣṇasamayavajra 等为代表），各自具备完整的灌顶、讲授与口诀。其中最具传奇色彩的，是<em class="hl">毗瓦巴尊者</em>（Virūpa）与明妃金刚无我母（Nairātmyā）的相遇叙事。</p>
+  <p>相传毗瓦巴在那烂陀寺任教主、秘密修持金刚乘数十年，年届七十仍无成就，遂生退心，将念珠丢弃。当晚，金刚无我母示现，将遗弃的念珠放回他手中，劝其不要放弃，并示现十五尊空行母的坛城，赐予喜金刚四部灌顶。毗瓦巴由此顿悟，证入初地以上菩萨见道位，"从此灌顶传承至今未绝"。这一叙事确立了喜金刚法门"直接源自本尊明妃亲授"的神圣合法性，也使无我母成为本续中至关重要的智慧本尊。</p>
+
+  <h3>二、入藏两大法脉：萨迦与噶举</h3>
+  <p>喜金刚传入西藏后，形成两大主流：</p>
+  <div class="cards">
+    <div class="card"><div class="cn"><span class="snum">1</span>萨迦派法脉</div><div class="sub">道果法 · 卓弥译师</div><p>西藏译师卓弥·释迦益西（994—1078）赴印度、尼泊尔求学十三年，从毗卢婆再传弟子迦耶多罗（Gayādhara）等处学得全部道果教授。他将道果法与喜金刚密续传给萨钦·衮噶宁波（1092—1158），迦耶多罗更亲赴西藏直传，道果法遂成萨迦不共特法。</p></div>
+    <div class="card"><div class="cn"><span class="snum">2</span>噶举派法脉</div><div class="sub">玛尔巴译本 · 那洛巴所传</div><p>玛尔巴译师（1012—1097）从那洛巴处学习此续后译为藏文，在噶举派中传承此法。这一系统与那洛六法相互涵摄，构成噶举圆满次第的重要经典依据。</p></div>
+  </div>
+
+  <h3>三、萨迦五祖与元代宫廷</h3>
+  <p>萨迦派的核心教法"道果"（lam 'bras bu dang bcas pa）以喜金刚为根本所依。道果法导源于印度，初由龙树弟子释迦善友传出，三传至吉祥护法（即毗卢婆 Virūpa），"据《喜金刚》后分和《三菩怛》等本典，经无我母指授，而成亲口宝敕《道果法》"。此法历经萨迦五祖——初祖衮噶宁波、二祖索南孜摩、三祖扎巴坚赞、四祖萨迦班智达（1182—1251）、五祖八思巴（1235—1280）——逐步完善，形成"显密双融"的独特教法。萨班著《正理宝藏论》《三律仪差别论》确立教理体系；14世纪后分化出鄂巴、宗巴两大传承。</p>
+  <p>喜金刚法门在元代达到政治与宗教影响的顶峰。<em class="hl">八思巴</em>26岁受封帝师，据传曾先后三次为元世祖忽必烈及皇后察必等授喜金刚灌顶——这说明喜金刚法曾是蒙元宫廷最高层级的宗教实践。沈卫荣的研究进一步表明："元朝蒙古人修习'大喜乐禅定'应当不是于元末宫廷中才开始的"，西夏时代（1032—1227）萨迦派上师就已将相关修法传入西域，"几乎所有可知的、在元代中国流传过的藏传密教修法都可以在西夏文献中找到记载"。</p>
+
+  <div class="tl">
+    <div class="t"><div class="yr">7 世纪后半—8 世纪前半</div><div class="tt">《喜金刚本续》在印度成形，为最早母续之一</div></div>
+    <div class="t"><div class="yr">约 9 世纪</div><div class="tt">甘赫（Kāṇha）造《瑜伽宝鬘》注疏；讫瑟吒遮利耶判其为"现世成佛"的速疾道</div></div>
+    <div class="t"><div class="yr">994—1078</div><div class="tt">卓弥·释迦益西赴印求学，译传喜金刚续与道果教授</div></div>
+    <div class="t"><div class="yr">1004 年后</div><div class="tt">宋代法护汉译《大悲空智金刚大教王仪轨经》五卷二十品</div></div>
+    <div class="t"><div class="yr">1073 年</div><div class="tt">昆·衮却杰布建萨迦寺；衮噶宁波承道果法，为萨迦初祖</div></div>
+    <div class="t"><div class="yr">13 世纪</div><div class="tt">八思巴为忽必烈授喜金刚灌顶，法门达于元代宫廷最高层</div></div>
+    <div class="t"><div class="yr">1415 年</div><div class="tt">明成祖朱棣撰《御制喜金刚本续序》，将其与"华严之理"并提</div></div>
+    <div class="t"><div class="yr">1959 年</div><div class="tt">Snellgrove 刊布梵文校勘本与英译，附《瑜伽宝鬘》</div></div>
+  </div>
+</section>
+
+<!-- 第四章 -->
+<section id="ch4">
+  <h2><span class="num">04</span> 本尊身相与坛城象征</h2>
+
+  <h3>一、八面、十六臂、四足：忿怒相中的义理</h3>
+  <p>《喜金刚本续》对主尊身相有极其生动的描绘。《金刚王出现品第十五》描述呬噜迦（Hevajra，又译嘿鲁嘎、赫鲁嘎）肤呈黑色，具有<em class="hl">八面、四腿、十六臂</em>：前脸黑色，右脸宛若白色茉莉花，左脸红色可怖，后脸扭曲，余下面孔犹如蜜蜂之脸，共二十四只眼；他将四魔踏于足下，以髑髅花鬘庄严，头顶饰十字形金刚杵，身涂尸灰，口念吽字，狂怒地舞于日轮之上，并紧拥无我天女（Nairātmyā）。其形象与印度教大神湿婆（Śiva）几无二致，体现了密教对印度性力传统的吸收与转化。</p>
+  <div class="tw">
+    <table>
+      <tr><th>身相要素</th><th>数量／特征</th><th>象征意义</th></tr>
+      <tr><td><strong>八面</strong></td><td>黑、白、红等，共二十四眼</td><td>净化"八解脱"（aṣṭavimokṣa）；每面三眼表三界／三智</td></tr>
+      <tr><td><strong>十六臂</strong></td><td>各持嘎巴拉（kapāla，髑髅碗）</td><td>净化"十六空"（ṣoḍaśaśūnyatā）；十六碗盛动物、元素、诸天，象征统摄一切有情世间</td></tr>
+      <tr><td><strong>四足</strong></td><td>踏四魔（梵天、药叉、阎摩、因陀罗）</td><td>降伏四魔：蕴魔、烦恼魔、死魔、天子魔</td></tr>
+      <tr><td><strong>五印庄严</strong></td><td>轮、耳环、璎珞、手钏、宝带</td><td>表五佛之清净力（五智）</td></tr>
+      <tr><td><strong>十六嘎巴拉</strong></td><td>右手八碗盛象、马、驴、人、骆驼、牛、狮、猫；左手八碗盛地、水、火、风、月、日、阎摩、毗沙门</td><td>髑髅碗表"心"、死亡与无常、诸法如幻；所盛之物表器世间与有情世间一切法</td></tr>
+      <tr><td><strong>忿怒与寂静</strong></td><td>外表极忿怒，内在寂静</td><td>忿怒是大悲的方便示现；"俱生喜"为其本质（外貌可怖而内在具寂静之喜）</td></tr>
+    </table>
+  </div>
+  <p>值得注意的是，喜金刚"呈16岁男童形象，身被虎皮，左手执金刚髑髅葛波罗，右手执髑髅杖朅椿誐（khaṭvāṅga），本质上为吽字之音，在寒林中嬉戏，由八位瑜伽女环绕"。经文特别指出吽字之性为般若方便，色青，极其忿怒，生自一金刚杵；行者观想吽字化作呬噜迦——这正是"从种子字生起本尊"的生起次第核心机制。</p>
+
+  <h3>二、无我母：智慧本尊与方便之妃</h3>
+  <p>喜金刚的明妃<em class="hl">无我天女</em>（Nairātmyā，又译金刚无我母、无我母）并非单纯的配偶，而是一位独立具足的智慧本尊——她是"密教般若波罗蜜多的忿怒形态，诸佛之母"。其名意指佛教"人无我、法无我"的一切皆空之义。经文描述她腰围虎皮、双臂一头金发，一手执髑髅（葛波罗器）、一手持宝刀，立于尸体之上，熠熠燃烧；她以左手环抱喜金刚颈部，右手持钺刀（kartrikā）。在唐卡中，喜金刚与无我母在日轮上交抱共舞，八大空行母（ dakini，空行天女）环绕其下——这一"父尊方便＋母尊智慧"的双运结构，正是"悲智双运、乐空不二"的视觉化的教义。</p>
+
+  <h3>三、坛城结构：内五、外八、十五尊</h3>
+  <p>《喜金刚本续》详细描绘了瑜伽女坛城（maṇḍala），其结构层层象征、义理缜密：</p>
+  <div class="tw">
+    <table>
+      <tr><th>层次</th><th>尊众</th><th>象征</th></tr>
+      <tr><td><strong>核心</strong></td><td>喜金刚与无我母双运，立于日轮、尸体上</td><td>方便与智慧不二；日月和合处即大乐</td></tr>
+      <tr><td><strong>内院五瑜伽母</strong></td><td>东方金刚明妃、南方遨哩（Gaurī）、西方嚩哩明妃、北方金刚荼吉尼、中央无我天女</td><td>象征<strong>五蕴</strong>（色受想行识）的清净</td></tr>
+      <tr><td><strong>四方佛母</strong></td><td>佛眼（Locanā）、莽摩计（Māmakī）、白衣（Pāṇḍarā）、度母（Tārā）</td><td>对应地、水、火、风四大，及行者体内脐、心、喉、顶四轮</td></tr>
+      <tr><td><strong>外院八明妃</strong></td><td>遨哩、陬哩（Caurī）、尾多梨（Vetalī）、渴三摩哩（Ghasmarī）、卜葛西（Pukkasī）、设嚩哩（Śavarī）、赞拏哩（Caṇḍālī）、努弭哩（Ḍombīnī）</td><td>多为低种姓女性之名，象征对世俗分别的超越；各持宝刀与髑髅器</td></tr>
+      <tr><td><strong>上下二尊</strong></td><td>顶部空行明妃（Khecarī）、底部地居明妃（Bhūcarī）</td><td>象征轮回（saṃsāra）与涅槃（nirvāṇa）之不二</td></tr>
+    </table>
+  </div>
+  <p>坛城的生成逻辑充满象征：先观虚空生起三角形，再依次生起诸尊；月轮由āli（元音系列）变现、日轮由kāli（辅音系列）变现，日月和合即大乐；月是大圆镜智、日是平等性智，诸种子字与标帜是妙观察智，融合为一是成所作智，其显现是清净法性智——五智具足。诸天女手执的宝刀用以断灭傲慢等六过（慢、痴、疑、欲、嗔、误见），髑髅器终结虚妄分别，髑髅杖代表空，尸体被理解为方便。正如续部所言："坛城是大乐的圆满而有效的表达，因为大乐无处别有生处。"</p>
+</section>
+
+<!-- 第五章 -->
+<section id="ch5">
+  <h2><span class="num">05</span> 教义核心：真如、俱生与乐空不二</h2>
+
+  <h3>一、大乘根基：中观真如与瑜伽行唯识</h3>
+  <p>学术分析表明，《喜金刚本续》的理论根基是大乘佛教——中观（Madhyamika）与瑜伽行（Yogācāra）的核心概念散见全经。Snellgrove 指出："密续的基本哲学立场是中观。它断言涅槃与轮回、神秘体验与感官经验的根本统一，并视一切方便皆相对于行者的需要……整个过程受瑜伽行派保守倾向的制衡，故整个运动归根结底仍是佛教的。"</p>
+  <p>中观所证的"真如"（tathatā）是本续哲学的核心：实在（tattva）是统一、无差别、超越思维的，非相对、非决定性、寂静、非戏论、非二元；它被称为真如、实际（bhūtakoṭi）、法性（dharmatā）、法界（dharmadhātu）、空性（śūnyatā）。真如"不是知识积累的结果，而是心识净化的结果，由此生起般若直观（prajñā）"。金刚乘中真如的对应物即"金刚"（vajra）——《瑜伽宝鬘》引《金刚顶经》说，那坚固、不坏、不尽、不可分割、不可消耗的"空"，即名为金刚。《喜金刚本续》第五品首偈回应了这一中观洞见：实在"离一切分别构想"（sarvakalpanākṣayarūpam）、"非二元"（advaya）。</p>
+  <p>本续同时与瑜伽行派"绝对即非二元心识、能所二元不适用于它"的观点完全一致："由自性故，无有相与见相者，无声与听者，无香与嗅者，无味与尝者，无触与触者，亦无心与思。"在真如（tattva）层面，香味声相心等皆不存在——六根、五蕴、真言、本尊，皆是"真如／如是性"（tathatā）无差别性的显现。这一"以中观为体、以唯识为用"的哲学结构，与本系列第五份《唯识宗修行深度研究报告》所说"无上瑜伽继承大乘唯识学"的判断相互印证。</p>
+
+  <h3>二、俱生（sahaja）：本自具足的先天状态</h3>
+  <p>据84000 英译本的界定，《喜金刚本续》的首要关切是<em class="hl">"俱生"（sahaja，先天状态）</em>及其在瑜伽母续框架中通过灌顶与修持的显发。俱生虽存在于一切众生之中，却主要未被认识；本续说明如何通过四灌顶、生起次第（utpattikrama）与"已生次第"（utpannakrama，即圆满次第）来认识它——每一次第又可从世俗谛（saṃvṛtisatya）与胜义谛（paramārthasatya）两面来观。认识俱生即等同于证得觉悟（bodhi），含摄一切种智（sarvajñajñāna）与一切相智（sarvākārajñāna）。这一"俱生"思想，正是大手印"俱生智见"的源头之一（可与本系列第二份报告对勘）。</p>
+
+  <h3>三、轮回涅槃不二：以欲为道的哲学根据</h3>
+  <p>《喜金刚本续》继承中观"轮回涅槃不二"的见地，并据此发展出"以欲为道"的独特方法。既然涅槃与轮回、神秘与感官体验在根本上不二，那么贪欲等烦恼便不必压抑或断除，而可被"返还为道用"——沈卫荣指出，在藏传佛教的宗教语境中，被汉地视为"淫戏""房中方术"的东西，恰恰是"将一切烦恼返为道用、即身成佛的大善巧方便"。修"秘密大喜乐禅定"与世间欲乐无关，而是"速证菩提佛果之正道"。这一见地是本续四喜修法的哲学根基：以欲乐为道，并非纵欲，而是借欲乐之势、于无念境界中观空，转贪欲为证入空性的智慧。</p>
+  <blockquote>
+    <p>密咒乘的根本立场是中观：它断言轮回与涅槃不二、感官与神秘体验不二；一切方便皆观待行者需要而施设。真如离一切分别、非二元，金刚即空性之坚固不坏体。</p>
+    <cite>— 据 Snellgrove《喜金刚本续：批判性研究》及《瑜伽宝鬘》义理整理</cite>
+  </blockquote>
+</section>
+
+<!-- 第六章 -->
+<section id="ch6">
+  <h2><span class="num">06</span> 修法体系：三脉四轮、拙火与四喜四灌顶</h2>
+
+  <h3>一、三脉四轮：身坛城的生理地图</h3>
+  <p>《喜金刚本续》是讨论圆满次第"身瑜伽"的早期重要经典，明确指示人体内有<em class="hl">三脉和三十二条脉道</em>。汉译本《金刚部序品第一》说："彼血脉相有三十二种，是名三十二菩提之心。又此漏法于大乐处总有三种，谓罗罗拿（lalanā，左脉）、辣娑拿（rasanā，右脉）、阿嚩底（avadhūtī，中脉）。罗罗拿者即胜慧自性，辣娑拿者谓善方便，阿嚩底者是中说，离能取所取。"</p>
+  <div class="tw">
+    <table>
+      <tr><th>脉络</th><th>梵文</th><th>属性</th><th>对应</th></tr>
+      <tr><td><strong>左脉</strong>（女脉）</td><td>lalanā</td><td>般若／胜慧自性</td><td>女性创造力（śakti）、母、红（rakta）、元音āli、月、空性</td></tr>
+      <tr><td><strong>右脉</strong>（男脉）</td><td>rasanā</td><td>方便／善方便</td><td>男性创造力（puruṣa）、父、精（śukra）、辅音kāli、日、悲心</td></tr>
+      <tr><td><strong>中脉</strong></td><td>avadhūtī</td><td>中说，离能取所取</td><td>左右二脉在此结合，是大乐之居所；为住持不动清净智月自性</td></tr>
+    </table>
+  </div>
+  <p>在中脉之内，与心轮、喉轮、脐轮、顶轮对应，应建立四轮：法身轮八辐、报身轮十六辐、具莲华相的化身轮六十四叶、大药轮（大乐轮）三十二辐。修持使菩提心沿中脉上行，最终达致解脱成佛的大乐境界。这一过程须运用拙火定——即忿怒母赞拿梨（Caṇḍālī）明妃："最初赞拿梨明妃，从彼脐轮发大智火，焚弃五蕴，以佛眼母焚烬诸漏，除妄因缘故。"拙火从脐轮发起大智之火，焚毁杂染五蕴身心，除却虚妄因缘，从而在自身中建立圆满曼荼罗。</p>
+
+  <h3>二、四喜、四刹那与四灌顶的精确配属</h3>
+  <p>《喜金刚本续》的重要内容之一，是和合仪轨中四灌顶、四喜与四刹那的严密配属。李南据经文整理如下：</p>
+  <div class="tw">
+    <table>
+      <tr><th>四灌顶</th><th>四喜</th><th>四刹那</th><th>义理</th></tr>
+      <tr><td>阿阇梨灌顶（初灌）</td><td>初喜（ānanda，喜）</td><td>分别（vicitra，种种）</td><td>依分别而发现；莲花与金刚接触之始</td></tr>
+      <tr><td>秘密灌顶（二灌）</td><td>胜喜（paramānanda，胜喜）</td><td>妙乐（vipāka，成熟）</td><td>意欲更多欢喜；于妙乐刹那中体验</td></tr>
+      <tr><td>智慧灌顶（三灌）</td><td>离喜（viramānanda，离喜）</td><td>圆满（vimarda，消融）</td><td>激情毁灭；于圆满刹那中体验</td></tr>
+      <tr><td>第四灌顶（胜义灌）</td><td>俱生喜（sahajānanda，俱生喜）</td><td>空／无相（vilakṣaṇa，无相）</td><td>超越前三喜，离欲与非欲，被称作"胜觉"，于空（无相）刹那中发现</td></tr>
+    </table>
+  </div>
+  <p>关于四喜的实质，李南阐释：前三喜属于此界（世间），"胜喜是意欲更多的欢喜；离喜是激情毁灭；俱生喜是一种源自前欢喜却又超越其上的体验，它离前三喜，被称作胜觉。在俱生喜中，无论是欲还是离欲抑或中间状态（非欲非离欲）皆不存在。它是一切事物的本质却又脱离一切事物。"84000 英译本进一步指出：在仪式化的双运中，行者于"胜喜"（性高潮瞬间的大乐）消退、转为"离喜"之际，心意失去快乐的支撑而直达"赤裸觉知"，此时心本具的清明（prabhāsvara，前概念的本然清明）得以被经验和辨别。俱生喜在分类上被列为"第四"，而非时间序列上的第四——这一点在本续传统内部曾引发关于四喜次序（尤其后二喜）的重要辩论。</p>
+
+  <h3>三、生起次第与圆满次第</h3>
+  <p>依84000 的概括，本续以生起次第与"已生次第"（圆满次第）为两大修持阶段：生起次第的要旨是观想喜金刚坛城（如从种子字吽生起本尊、五相成身、佛慢坚固），并修四喜；圆满次第的要旨则是修"俱生喜"（sahajānanda）。前者偏于"净化对外境的执著"，后者偏于"转化内在的气脉明点"，二者构成母续修法的完整轨道。在灌顶仪轨上，本续对上师（阿阇梨）在曼荼罗中为弟子举行灌顶有极细致的描述——弟子须由衷赞美上师、奉行供养、请求灌顶，经由上师主持指导，方能通过灌顶修持证悟大觉。</p>
+  <div class="box warn">
+    <div class="bt">门禁与严肃提醒</div>
+    <p>四灌顶与和合仪轨属无上瑜伽最秘密的进阶内容，须依具德上师、清净灌顶与如法师承方可修习，出家众依戒律不得修双身法。近世假借"双修""喜金刚"之名行骗财骗色者层出不穷。本节纯为文献与教义的学术呈现，绝不构成任何修持倡导；传统态度是"不取境界，唯重见性"。</p>
+  </div>
+</section>
+
+<!-- 第七章 -->
+<section id="ch7">
+  <h2><span class="num">07</span> 萨迦道果与汉地流传</h2>
+
+  <h3>一、道果法：以喜金刚为根本所依</h3>
+  <p>萨迦派"道果法"（lam 'bras）是《喜金刚本续》精义的展开，其核心是"轮涅无别"：许证悟清明法性为涅槃，颠倒执著为轮回，然法性本来一如、周遍无碍，轮回涅槃之名仅以证悟与否而假立，故了达法性非别别他体，即可"不舍轮回而当证涅槃"。其修习次第为"最初舍非福，中断于我执，后除一切见"，并以"明空无执、生死涅槃不二"立义。具体修持时，先修三现分（三相续）等前行，培植出离心与菩提心，了达万法性空，然后入坛城受灌顶，于道果见摄持下精修生圆次第。</p>
+  <p>沈卫荣的研究揭示了一个重要事实：尽管理政治上格鲁派处于主导，但在宗教上，源自萨迦派的道果法"自西夏历元、明至清代，一直是传播最广、修习者最众的藏传密教修法"。清宫旧藏图文并茂的《究竟定》（"修喜佛图"），其核心"喜佛顺行三十二妙用定"正是萨迦派所传《喜金刚》圆满次第的"三十二妙用／三十二幻轮"修法，按顺行、逆行、混行修习三遍，共九十六种图式——这说明乾隆皇帝虽皈依格鲁派，个人所修却是萨迦派喜金刚法。</p>
+
+  <h3>二、从"演揲儿法"迷案到学术还原</h3>
+  <p>几百年来，世人对元代宫廷"演揲儿法""秘密大喜乐禅定""十六天魔舞"津津乐道，将其视为导致元朝速亡的"房中术""淫戏"。明初士人权衡《庚申外史》的记载被明代《元史》照抄且抄错，将三种不同修法混为一谈。这一过程在沈卫荣称为"从'演揲儿法'中拯救历史"的研究中被彻底厘清：</p>
+  <div class="tw">
+    <table>
+      <tr><th>历史名词</th><th>世俗误解</th><th>沈卫荣考证的真实所指</th></tr>
+      <tr><td><strong>演揲儿法</strong></td><td>房中术、淫戏</td><td>藏传"幻轮瑜伽"（'khrul 'khor），即印度 Yantra Yoga；"演揲儿"为梵文 yantra 之回鹘语 yantïr 音译。是一套调节风脉、强身祛病的肢体瑜伽，为圆满次第前行，与双修无直接关系</td></tr>
+      <tr><td><strong>秘密大喜乐禅定</strong></td><td>群交派对、房中术</td><td>萨迦派道果法"欲乐定"，依行手印（明妃）渐次得四喜、体认乐空无二、现证菩提的修法，核心其实是一套特定的拙火定修法</td></tr>
+      <tr><td><strong>十六天魔舞</strong></td><td>皇帝寻欢的淫戏</td><td>对胜乐金刚坛城的一种供养，由十六明母持乐器起舞，常只是行者观想中的"意生供养"，与情色无关</td></tr>
+    </table>
+  </div>
+  <p>沈卫荣进一步发现，罗振玉所称"演揲儿法残卷三种"其实多为<em class="hl">西夏时代</em>的藏传密教文本：其中有汉译《喜金刚本续》的残卷（题《喜乐金刚空行母网禁略集大密本续五卷下》），有《胜乐本续显释记》残本，有萨迦《道果机轮修法》残本，以及《依吉祥上乐轮方便智慧双运道玄义卷》等仪轨集。这些文本说明，西夏时代或曾有《吉祥喜金刚本续》的完整汉译本，且以本续为依据的萨迦道果法曾于西夏广泛流传——这为理解喜金刚法在汉地的真实传播史提供了全新材料。</p>
+
+  <h3>三、明代御制序：汉地王权的判教定位</h3>
+  <p>汉文本流通中有一件极特殊的文献——明成祖朱棣所撰《御制喜金刚本续序》（永乐十三年，1415）。序中说这部密续"括囊三藏十二部之精微，总标十地百千劫之准的……赞相知相乎实相，论空本空乎悉空。与华严之理，合辙而同涂，演金刚之教，自源而之派"。将"演金刚之教"与"华严之理"相提并论、称其"合辙而同涂"，是汉地帝王对这部母续所给出的最高判教式定位，也见证了喜金刚法在汉地王室信仰中的深远影响。</p>
+</section>
+
+<!-- 第八章 -->
+<section id="ch8">
+  <h2><span class="num">08</span> 现代学术对话与批判性反思</h2>
+
+  <h3>一、现代学术的三重推进</h3>
+  <p>现代学界对《喜金刚本续》的研究，可从三方面概括。其一是<em class="hl">文本校勘与翻译</em>：Snellgrove 1959年的梵文校勘本与英译（附《瑜伽宝鬘》）奠定了西方研究的基础；84000 团队的新译则依据德格版《甘珠尔》并参照校勘版，更为准确。其二是<em class="hl">汉地流传史的重构</em>：沈卫荣通过西夏、黑水城、清宫文献的对勘，推翻了"演揲儿法=房中术"的千年误解，还原了喜金刚法在西夏、元、明、清宫廷中绵延不绝的真实历史。其三是<em class="hl">教义体系化分析</em>：如《喜金刚本续的哲学》（所谓"大乘根基、密教理论预设、密教方便、成佛过程"四主题的分析框架），以及 Wisdom Library 对四喜、四刹那、四谛、四原理（我、真言、本尊、智）的系统梳理，使散见于经中的理论命题得以清晰呈现。</p>
+
+  <h3>二、四喜次序与诠释争议</h3>
+  <p>《喜金刚本续》本身为诠释留有余地，故在其传统内部形成了关于四喜（尤其后二喜）正确次序的关键辩论：俱生喜虽在相对层面上被认为"位于胜喜与离喜之间"，常被误解为序列上的第三喜，但在本体论上它被排除于前三喜之外，被列为范畴意义上的"第四"。这一"范畴第四而非序列第四"的辨析，是理解本续圆满次第见地的枢纽，也体现了印度论师对体验层次与本体论地位之区分的精密思考。</p>
+
+  <h3>三、双修的污名化与跨文化误读</h3>
+  <div class="box warn">
+    <div class="bt">批判维度一：从"房中术"到"大善巧方便"的范式转换</div>
+    <p>沈卫荣的研究表明，将元末宫廷藏传密法定义为房中术、淫戏，并把蒙古帝国灭亡归咎于此，均非历史真实，而是元以来汉族士人"妖魔化藏传佛教"话语的产物。这种话语从《庚申外史》到明代色情小说《僧尼孽海》，直至1983年《人民文学》小说《亮出你的舌苔或空空荡荡》引发的事件，以及马可·波罗对西藏性道德的批评，形成了一条跨文化误读的长链。将密法放回其宗教语境，才能理解其"转烦恼为道用"的本义。</p>
+  </div>
+  <div class="box warn">
+    <div class="bt">批判维度二：文本"可疑"与历史层累</div>
+    <p>《佛学大辞典》指出，汉译《大悲空智金刚大教王仪轨经》系从梵本《大怛特罗王大仪轨》的三十二仪轨（根本怛特罗）中摘出，而三十二仪轨今已不存，"故本经尚有可疑之处"。藏传"七十万颂结集"之说，也应视为神圣叙事而非历史考据。这提醒读者：经典的"成立"是一个层累的历史过程，传说与史实须加以区分。</p>
+  </div>
+  <div class="box warn">
+    <div class="bt">批判维度三：双修的伦理边界与性别视角</div>
+    <p>喜金刚双运修法在当代面临严肃的伦理拷问：隐秘性、上师权威与"三昧耶"保密戒的结合，可能使灵性传承与性剥削的界限模糊（可与本系列第八份《无上瑜伽修行深度研究报告》所讨论的 Holly Gayley、Miranda Shaw 等研究对勘）。Nida Chenagtsang 等藏医学者主张区分"滥用"与"真实修持"，强调明妃须具足戒律、空性见与灌顶等条件，且男女皆可平等修持。任何脱离见地、师承与同意的"双修"，都违背此法门的本义。</p>
+  </div>
+
+  <h3>四、与前八份报告的总对勘</h3>
+  <div class="tw">
+    <table>
+      <tr><th>体系／经典</th><th>核心见地</th><th>身心技术</th><th>在系列中的独特定位</th></tr>
+      <tr><td>大圆满</td><td>本净见</td><td>彻却、脱嘎</td><td>直指本净，不重仪轨</td></tr>
+      <tr><td>大手印</td><td>俱生智见</td><td>四瑜伽、那洛六法</td><td>俱生智的显教式直指</td></tr>
+      <tr><td>中阴</td><td>中阴认证</td><td>六中阴、梦瑜伽、颇瓦</td><td>死亡情境的操作手册</td></tr>
+      <tr><td>禅宗</td><td>即心即佛</td><td>看话、默照</td><td>不立文字、机用直显</td></tr>
+      <tr><td>唯识宗</td><td>万法唯识</td><td>四寻思、五重唯识观</td><td>义理基础设施</td></tr>
+      <tr><td>时轮经</td><td>乐空不二</td><td>六支瑜伽、时轮历</td><td>宇宙论最宏大</td></tr>
+      <tr><td>心中心</td><td>禅体密用净归</td><td>六印一咒</td><td>汉地本土、居士为主</td></tr>
+      <tr><td>无上瑜伽</td><td>乐空不二、以果为因</td><td>生圆二次第</td><td>身心技术最精密的总纲</td></tr>
+      <tr><td><strong>喜金刚本续</strong></td><td><strong>真如与俱生、悲智双运</strong></td><td><strong>三脉四轮、拙火、四喜四灌顶</strong></td><td><strong>母续根本经典、萨迦道果所依、汉地流传最广的密续之一</strong></td></tr>
+    </table>
+  </div>
+  <p>综观九份报告，《喜金刚本续》的独特价值在于：它是无上瑜伽<em class="hl">母续一系最根本、最具代表性的经典文本</em>——如果说《无上瑜伽修行深度研究报告》给出的是总纲，那么本续呈现的则是母续"以智慧为主、以光明大乐为道"的具体经典范本；它与《时轮经》（无二续）形成"智慧—双运"的对照，与《密集金刚》（父续）形成"幻身—光明"的对照。它在汉地的流传史（法护译本、西夏译本、元代宫廷、明清御制与清宫秘藏），更使它成为理解密教中国化的关键文本。</p>
+
+  <blockquote>
+    <p>He 是大悲，Vajra 是般若；悲智双运即喜金刚，乐空不二即实相。众生本具此俱生状态，唯未认识；藉四灌顶与二次第而认识之，即名成佛。</p>
+    <cite>— 据《喜金刚本续》与84000 英译本导言义理整理</cite>
+  </blockquote>
+</section>
+
+<!-- 参考书目 -->
+<div class="refs">
+  <h3>参考书目与文献</h3>
+  <ul class="cat">一、本续原典与印藏注疏</h3>
+  <ul>
+    <li>《佛说大悲空智金刚大教王仪轨经》（梵 Mahātantrarāja-māyākalpa / Hevajra-dākinījāla-saṃbara-tantra），宋·法护译，五卷二十品，《大正藏》第十八册。</li>
+    <li>《吉祥喜金刚本续》（藏 Kye'i rdo rje zhes bya ba rgyud kyi rgyal po），德格版《甘珠尔》；84000 英译本（Toh 417）。</li>
+    <li>甘赫（Kāṇha／Kṛṣṇācārya）：《瑜伽宝鬘》（Yogaratnamālā）——本续最重要注疏之一。</li>
+    <li>宝藏寂（Ratnākaraśānti）：《真珠鬘》（Muktāvalī）；莲花金刚（Saroruhavajra）：《莲花池》（Padminī）；金刚藏：《喜金刚摄义疏》（Hevajrapinḍārthaṭīkā）。</li>
+    <li>那洛巴：《金刚句真髓集细疏》；宝藏吉：《吉祥喜金刚细疏真珠鬘》——藏传三大注疏之二。</li>
+    <li>解释续《三菩提续》（Saṃpuṭa Tantra，汉译《吉祥遍至口和本续》）。</li>
+  </ul>
+  <ul class="cat">二、中文研究文献</h3>
+  <ul>
+    <li>李南：《略论〈喜金刚本续〉》，《南亚研究》2012年第4期——文本内容、译者与梵汉藏第五品偈颂对勘。</li>
+    <li>沈卫荣：《从"大喜乐"和"演揲儿"中还原历史》，《文汇学人》2015年8月28日；以及《从"演揲儿法"中拯救历史：元朝藏传佛教传播历史的重构与解读》学术报告。</li>
+    <li>沈卫荣：《释拙火幻轮、秘密大喜乐禅定和演揲儿法》，《中国文化》2021年春季号。</li>
+    <li>沈卫荣：《罗振玉所见"演揲儿法残卷三种"浅释》，《东方早报》2011年12月25日。</li>
+    <li>沈卫荣：《藏传佛教在西域和中原的传播——研究初编》，北京师范大学出版社2017年版；《想象西藏——跨文化视野中的和尚、活佛、喇嘛和密教》，北京师范大学出版社2015年版。</li>
+    <li>明·朱棣：《御制喜金刚本续序》，《永乐北藏》。</li>
+    <li>《佛学大辞典》《丁福保佛学大辞典》"大悲空智金刚大教王仪轨经""双身法"等条目。</li>
+  </ul>
+  <ul class="cat">三、英文与跨文化研究</h3>
+  <ul>
+    <li>D. L. Snellgrove, <em>The Hevajra Tantra: A Critical Study</em>, London Oriental Series Vol. 6, Oxford University Press, 1959——梵文校勘、英译与《瑜伽宝鬘》附刊。</li>
+    <li>84000, <em>The Hevajra Tantra</em> (Toh 417) 及 <em>The Jewel Garland of Yoga</em>——依托德格版《甘珠尔》的全新英译。</li>
+    <li>Wisdom Library / Shodhganga, "Tantric Doctrine in Hevajra Tantra"——四喜、四刹那、四谛与四原理的系统分析。</li>
+    <li>Tibetan Buddhist Encyclopedia, "The Hevajra Tantra"——大乘根基、密教理论与修法的主题分析。</li>
+    <li>Huntington Archive, "Mirrors of the Heart-Mind: Hevajra Essay"——喜金刚唐卡图像学与身相象征研究。</li>
+  </ul>
+</div>
+
+<footer>
+  <div class="g">○ 佛 门 修 行 体 系 深 度 研 究 · 第 九 部 ○</div>
+  喜金刚本续深度研究报告 · 完整版<br>
+  本报告为宗教文献与学术研究的整理分析，不构成修持指导。喜金刚密法须依具德上师、清净灌顶与如法师承而行，严禁盲修。<br>
+  内容基于公开文献与学术资料整理，文本真伪、双修争议等问题保持教内外、学术与信仰层面的区分。
+</footer>
+
+</div>
+</body>
+</html>
