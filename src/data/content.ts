@@ -6,7 +6,7 @@ export type PathKey = 'arhat' | 'bodhisattva' | 'vajrayana' | 'tiantai' | 'purel
 export interface Stage { name: string; desc: string; courses: string[] }
 export interface PathInfo {
   key: PathKey
-  group: 'main' | 'school' | 'esoteric'
+  group: 'main' | 'school' | 'syncretic' | 'esoteric'
   name: string
   en: string
   slogan: string
@@ -159,7 +159,7 @@ export const paths: PathInfo[] = [
     ],
   },
   {
-    key: 'xinmi', group: 'school', name: '心密 · 心中心法', en: 'Xinmi · Mind-Center Esoteric Path',
+    key: 'xinmi', group: 'syncretic', name: '心密 · 心中心法', en: 'Xinmi · Mind-Center Esoteric Path',
     slogan: '以禅为体 · 以密为用 · 以净土为归',
     desc: '近代汉传法门，由大愚阿阇黎传出，王骧陆居士弘传，元音老人发扬。以心中心法为用，归于禅宗心性与净土行愿。',
     glyph: '心', color: '#8a6b8e', bg: '#f2eaf2',
