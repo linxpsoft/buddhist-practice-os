@@ -7,7 +7,7 @@ export function RoutesPage({ onNavigate }: { onNavigate: Navigate }) {
   return (
     <>
       <PageHeader kicker="修行体系 · 主线与宗派" title="佛门修行路线总图"
-        desc="平台依三乘主线与汉传诸宗、心密、中阴成就分别建立修行体系、经典依据、课程体系和实践标准。各体系可分别选择，也可在共同的戒定慧基础上适当交叉学习。" />
+        desc="平台依三乘主线、汉传诸宗、心密与藏传密乘高阶分别建立修行体系、经典依据、课程体系和实践标准。各体系可分别选择，也可在共同的戒定慧基础上适当交叉学习。" />
 
       <SectionTitle>共同基础</SectionTitle>
       <div className="grid g2">
@@ -40,13 +40,30 @@ export function RoutesPage({ onNavigate }: { onNavigate: Navigate }) {
         ))}
       </div>
 
-      <SectionTitle>汉传诸宗 · 天台 · 净土 · 法相 · 禅 · 华严 · 心密 · 中阴</SectionTitle>
+      <SectionTitle>汉传诸宗 · 天台 · 净土 · 法相 · 禅 · 华严 · 心密</SectionTitle>
       <div className="grid g4">
         {paths.filter(p => p.group === 'school').map((p, i) => (
           <div className="path-card" key={p.key} onClick={() => onNavigate(p.key)}>
             <div className="glyph">{p.glyph}</div>
             <div className="path-icon" style={{ background: p.bg, color: p.color }}>
-              {[<ShieldCheck size={21} />, <Check size={21} />, <BookOpen size={21} />, <Play size={21} />, <Compass size={21} />, <Heart size={21} />, <Moon size={21} />][i]}
+              {[<ShieldCheck size={21} />, <Check size={21} />, <BookOpen size={21} />, <Play size={21} />, <Compass size={21} />, <Heart size={21} />][i]}
+            </div>
+            <div className="path-en">{p.en}</div>
+            <h3>{p.name}</h3>
+            <div className="path-slogan">{p.slogan}</div>
+            <div className="path-desc">{p.desc}</div>
+            <div className="path-foot">查看 {p.stages.length} 阶次第 <ArrowRight size={13} /></div>
+          </div>
+        ))}
+      </div>
+
+      <SectionTitle>藏传密乘高阶 · 中阴成就</SectionTitle>
+      <div className="grid g4">
+        {paths.filter(p => p.group === 'esoteric').map((p, i) => (
+          <div className="path-card" key={p.key} onClick={() => onNavigate(p.key)}>
+            <div className="glyph">{p.glyph}</div>
+            <div className="path-icon" style={{ background: p.bg, color: p.color }}>
+              {[<Moon size={21} />][i]}
             </div>
             <div className="path-en">{p.en}</div>
             <h3>{p.name}</h3>

@@ -39,6 +39,10 @@ export const navGroups: NavGroup[] = [
       { id: 'zen', name: '禅宗', icon: Compass },
       { id: 'huayan', name: '华严宗', icon: Layers },
       { id: 'xinmi', name: '心密 · 心中心', icon: Heart },
+    ],
+  },
+  {
+    title: '藏传密乘高阶', items: [
       { id: 'bardo', name: '中阴成就', icon: Moon },
     ],
   },

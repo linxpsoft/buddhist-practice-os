@@ -6,7 +6,7 @@ export type PathKey = 'arhat' | 'bodhisattva' | 'vajrayana' | 'tiantai' | 'purel
 export interface Stage { name: string; desc: string; courses: string[] }
 export interface PathInfo {
   key: PathKey
-  group: 'main' | 'school'
+  group: 'main' | 'school' | 'esoteric'
   name: string
   en: string
   slogan: string
@@ -176,7 +176,7 @@ export const paths: PathInfo[] = [
     ],
   },
   {
-    key: 'bardo', group: 'school', name: '中阴成就 · 中有修持', en: 'Bardo · Intermediate State Practice',
+    key: 'bardo', group: 'esoteric', name: '中阴成就 · 中有修持', en: 'Bardo · Intermediate State Practice',
     slogan: '认识中有 · 临终正念 · 趋入解脱',
     desc: '依藏传中有教义与《中有闻教得度》等典籍，认识死亡与中有的过程，训练临终正念与中有观照。属密乘高阶内容，须依具德上师指导。',
     glyph: '中', color: '#6a6f8c', bg: '#eceff6',
