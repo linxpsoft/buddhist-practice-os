@@ -8,7 +8,7 @@
     "api": "node --no-warnings server/api.js",
     "db:init": "node --no-warnings server/init-db.js",
     "dev:all": "node --no-warnings server/start-all.js",
-    "build": "tsc -b && vite build",
+    "build": "node --no-warnings server/export-static.js && tsc -b && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit"
   },
