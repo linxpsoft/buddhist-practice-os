@@ -38,6 +38,9 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          # 仓库 Pages 尚未启用时，让工作流自动创建并启用（源为 GitHub Actions）
+          enablement: true
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
